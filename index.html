@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A friends-of-friends rental: private guesthouse in Irvine, California.">
+<title>Knob Creek Guesthouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: split hero (text + lease sheet over a big exterior photo), then facts, gallery by area, neighborhood, how to apply.
+   Palette comes from the backyard's Spanish tile: chalk, tile indigo, stucco ochre. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #16213a;
+  --muted: #55607a;
+  --line: #d9deea;
+  --indigo: #1f3a6b;
+  --indigo-ink: #ffffff;
+  --ochre: #b8791a;
+  --ochre-soft: #f3e4c6;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1424; --surface: #162038; --fg: #e8ecf6; --muted: #9ba7c2; --line: #28344f;
+    --indigo: #8fb0f0; --indigo-ink: #0e1424; --ochre: #e0a74a; --ochre-soft: #3a2f18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1424; --surface: #162038; --fg: #e8ecf6; --muted: #9ba7c2; --line: #28344f;
+  --indigo: #8fb0f0; --indigo-ink: #0e1424; --ochre: #e0a74a; --ochre-soft: #3a2f18;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--indigo); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Hero */
+.hero { padding-block: 40px 56px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.9rem); font-weight: 700; letter-spacing: -0.02em; margin: 14px 0 16px; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+.hero-photo { border-radius: 6px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sheet { margin-top: 28px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 18px; max-width: 34rem; }
+.sheet dl { margin: 0; }
+.sheet .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.sheet .row:last-child { border-bottom: 0; }
+.sheet dt { color: var(--muted); font-size: 0.92rem; }
+.sheet dd { margin: 0; font-family: var(--font-mono); font-size: 0.95rem; font-weight: 500; text-align: right; }
+.sheet .rent dd { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--indigo); }
+.badge { display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; background: var(--ochre-soft); color: var(--fg); padding: 3px 10px; border-radius: 99px; margin-left: 8px; vertical-align: middle; }
+
+/* Sections */
+section { padding-block: 48px; border-top: 1px solid var(--line); }
+section > .wrap > h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+.sub { color: var(--muted); max-width: 40rem; margin-bottom: 28px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; min-width: 0; }
+.fact h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.fact p { color: var(--muted); font-size: 0.95rem; }
+.fact .num { font-family: var(--font-mono); color: var(--ochre); font-weight: 500; }
+
+/* Gallery */
+.group { margin-top: 36px; }
+.group:first-of-type { margin-top: 0; }
+.group > h3 { font-size: 1.25rem; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.shot { margin: 0; min-width: 0; }
+.shot a { display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.4s ease; }
+.shot a:hover img, .shot a:focus-visible img { transform: scale(1.03); }
+.shot a:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+.shot figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+.shot.wide { grid-column: span 2; }
+.shot.wide img { aspect-ratio: 2 / 1; }
+.shot.tall img { aspect-ratio: 3 / 4; }
+
+/* Lists */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; }
+.list li:last-child { border-bottom: 0; }
+.list .k { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); min-width: 7.5rem; padding-top: 2px; }
+.list .v { min-width: 0; }
+.two h3 { font-size: 1.25rem; margin-bottom: 8px; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; min-width: 0; }
+.step h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.step p { color: var(--muted); font-size: 0.95rem; }
+.callout { margin-top: 28px; background: var(--indigo); color: var(--indigo-ink); border-radius: 6px; padding: 22px 24px; }
+.callout h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.callout p { opacity: 0.92; max-width: 44rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero-photo { order: -1; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .shot.wide { grid-column: auto; }
+  .shot.wide img { aspect-ratio: 4 / 3; }
+  .list li { flex-direction: column; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }
+body { margin: 0; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Irvine, California &middot; Available now</p>
+      <h1>Knob Creek Guesthouse</h1>
+      <p class="lede">A private 1-bedroom, 1-bath guesthouse in a gated hilltop community. Utilities, Wi-Fi, the pool, the hot tub and the yard are all included in the rent, along with the community's amenities.</p>
+      <div class="sheet" role="group" aria-label="Lease terms">
+        <dl>
+          <div class="row rent"><dt>Monthly rent</dt><dd>$3,500</dd></div>
+          <div class="row"><dt>Security deposit</dt><dd>1 month's rent</dd></div>
+          <div class="row"><dt>Minimum lease</dt><dd>1 month</dd></div>
+          <div class="row"><dt>Move-in</dt><dd>Available today</dd></div>
+          <div class="row"><dt>Occupancy</dt><dd>Up to 4 people</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="photos/exterior.jpg" alt="Front of the guesthouse: stone entry, wood door, terracotta roof and string lights over a green yard" width="1280" height="960"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The place</h2>
+    <p class="sub">One bedroom with a queen bed, plus a king bed in the living room. Floor-to-ceiling sliding doors open onto the pool.</p>
+    <div class="facts">
+      <div class="fact"><h3>Private entry</h3><p>Your own door with keyless entry. Free street parking right outside.</p></div>
+      <div class="fact"><h3>1 bed, 1 bath</h3><p>Queen bedroom, king bed in the living room, one full bathroom with a walk-in shower.</p></div>
+      <div class="fact"><h3>Heat and A/C</h3><p>Central air conditioning and heating, controlled from inside the unit.</p></div>
+      <div class="fact"><h3>Laundry</h3><p>Full-size washer and dryer in the unit.</p></div>
+      <div class="fact"><h3>Wi-Fi and TV</h3><p><span class="num">371 Mbps</span> Wi-Fi. 55-inch HDTV with streaming.</p></div>
+      <div class="fact"><h3>Backyard</h3><p>Yard, heated saltwater pool (heated seasonally) and hot tub, all shared with the main house. The fire pit and outdoor kitchen are included too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Photos</h2>
+    <p class="sub">Tap any photo to open it full size.</p>
+
+    <div class="group">
+      <h3>Inside</h3>
+      <div class="grid">
+        <figure class="shot"><a href="photos/bedroom.jpg" target="_blank" rel="noopener"><img src="photos/bedroom.jpg" alt="Bedroom with a queen bed, tufted headboard and wood dresser" loading="lazy" width="1280" height="960"></a><figcaption>Bedroom with a queen bed</figcaption></figure>
+        <figure class="shot"><a href="photos/bathroom.jpg" target="_blank" rel="noopener"><img src="photos/bathroom.jpg" alt="Bathroom with a long vanity and a tiled walk-in shower" loading="lazy" width="1280" height="960"></a><figcaption>Bathroom with a walk-in shower</figcaption></figure>
+        <figure class="shot tall"><a href="photos/laundry.jpg" target="_blank" rel="noopener"><img src="photos/laundry.jpg" alt="Stacked washer and dryer in a closet" loading="lazy" width="960" height="1280"></a><figcaption>Washer and dryer in the unit</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Backyard</h3>
+      <div class="grid">
+        <figure class="shot wide"><a href="photos/pool.jpg" target="_blank" rel="noopener"><img src="photos/pool.jpg" alt="Pool and hot tub with Spanish tile trim and stepping stones" loading="lazy" width="1280" height="960"></a><figcaption>Saltwater pool and hot tub</figcaption></figure>
+        <figure class="shot"><a href="photos/pool-deck.jpg" target="_blank" rel="noopener"><img src="photos/pool-deck.jpg" alt="Pool deck with lounge chairs, an umbrella and a picnic table" loading="lazy" width="1280" height="960"></a><figcaption>Pool deck and seating</figcaption></figure>
+        <figure class="shot"><a href="photos/fire-pit.jpg" target="_blank" rel="noopener"><img src="photos/fire-pit.jpg" alt="Sunken fire pit lounge with built-in bench seating" loading="lazy" width="1280" height="960"></a><figcaption>Fire pit lounge</figcaption></figure>
+        <figure class="shot"><a href="photos/fire-pit-night.jpg" target="_blank" rel="noopener"><img src="photos/fire-pit-night.jpg" alt="Fire pit lit at night beside the glowing pool" loading="lazy" width="1280" height="960"></a><figcaption>Fire pit and pool at night</figcaption></figure>
+        <figure class="shot"><a href="photos/patio.jpg" target="_blank" rel="noopener"><img src="photos/patio.jpg" alt="Outdoor sofas and an ottoman on a stone patio" loading="lazy" width="1280" height="960"></a><figcaption>Patio lounge</figcaption></figure>
+        <figure class="shot tall"><a href="photos/outdoor-kitchen.jpg" target="_blank" rel="noopener"><img src="photos/outdoor-kitchen.jpg" alt="Outdoor kitchen with two grills under a patterned tile backsplash" loading="lazy" width="960" height="1280"></a><figcaption>Outdoor kitchen</figcaption></figure>
+        <figure class="shot wide"><a href="photos/yard-night.jpg" target="_blank" rel="noopener"><img src="photos/yard-night.jpg" alt="Lawn at night under string lights, with a climbing dome and swing set" loading="lazy" width="1280" height="960"></a><figcaption>Yard under string lights, with a swing set and climbing dome</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Community amenities, open to you</h3>
+      <div class="grid">
+        <figure class="shot wide"><a href="photos/community-entrance.jpg" target="_blank" rel="noopener"><img src="photos/community-entrance.jpg" alt="Stone community entrance among pepper trees" loading="lazy" width="1280" height="533"></a><figcaption>Gated community entrance</figcaption></figure>
+        <figure class="shot"><a href="photos/community-courts.jpg" target="_blank" rel="noopener"><img src="photos/community-courts.jpg" alt="Lit tennis courts behind a black fence" loading="lazy" width="1280" height="718"></a><figcaption>Community tennis courts</figcaption></figure>
+        <figure class="shot wide"><a href="photos/community-pool.jpg" target="_blank" rel="noopener"><img src="photos/community-pool.jpg" alt="Community pool at dusk with palm trees and a stone fireplace" loading="lazy" width="1280" height="533"></a><figcaption>Community pool at dusk</figcaption></figure>
+        <figure class="shot wide"><a href="photos/community-clubhouse.jpg" target="_blank" rel="noopener"><img src="photos/community-clubhouse.jpg" alt="Community pool and a stone clubhouse with an arched fireplace" loading="lazy" width="1280" height="511"></a><figcaption>Community clubhouse</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h3>Included in the rent</h3>
+      <ul class="list">
+        <li><span class="k">Utilities</span><span class="v">All utilities</span></li>
+        <li><span class="k">Internet</span><span class="v">Wi-Fi, about 371 Mbps</span></li>
+        <li><span class="k">Outdoors</span><span class="v">Backyard, pool, hot tub, fire pit and outdoor kitchen. The yard, pool and hot tub are shared with the main house.</span></li>
+        <li><span class="k">Community</span><span class="v">Access to the community pool, clubhouse and tennis courts</span></li>
+        <li><span class="k">Parking</span><span class="v">Free on the street</span></li>
+        <li><span class="k">Laundry</span><span class="v">Washer and dryer in the unit</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>House rules</h3>
+      <ul class="list">
+        <li><span class="k">Occupancy</span><span class="v">Up to 4 people</span></li>
+        <li><span class="k">Pets</span><span class="v">No pets</span></li>
+        <li><span class="k">Smoking</span><span class="v">No smoking</span></li>
+        <li><span class="k">Cameras</span><span class="v">Security cameras cover the outside of the property only</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The neighborhood</h2>
+    <p class="sub">A quiet gated community on a hilltop between the hills and the orchard groves. The address is shared after an introduction.</p>
+    <div class="facts">
+      <div class="fact"><h3>Settlers Park</h3><p><span class="num">~10 min</span> on foot.</p></div>
+      <div class="fact"><h3>Disneyland</h3><p><span class="num">~20 min</span> by car.</p></div>
+      <div class="fact"><h3>Newport Beach</h3><p><span class="num">~25 min</span> by car.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How to ask about it</h2>
+    <p class="sub">The guesthouse is going to friends of friends only.</p>
+    <div class="steps">
+      <div class="step"><h3>Ask your friend</h3><p>Ask the person who sent you this link to introduce you to Jeff.</p></div>
+      <div class="step"><h3>Say hello</h3><p>After the introduction, Jeff shares the address and sets up a time for you to see the place.</p></div>
+      <div class="step"><h3>Move in</h3><p>The guesthouse is available now, for a minimum of one month.</p></div>
+    </div>
+    <div class="callout">
+      <h3>No contact form on this page</h3>
+      <p>Jeff doesn't post contact details here. The mutual friend who shared this link is the way in.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Hosted by Jeff. The guesthouse has a 5.0 rating from 13 guest reviews on Airbnb, and Jeff has been hosting for 14 years. Photos are from the Airbnb listing.</p>
+  </div>
+</footer>
+</body>
+</html>
